@@ -403,6 +403,17 @@ class JogoServiceTest {
         }
 
         @Test
+@DisplayName("deve rejeitar coordenada fora do tabuleiro")
+void rejeitarCoordenadaForaDoTabuleiro() {
+    when(usuarioRepo.findByUsername("ana")).thenReturn(Optional.of(jogador1));
+    when(jogoRepo.findById(1L)).thenReturn(Optional.of(jogoEmAndamento));
+
+    assertThatThrownBy(() -> jogoService.atirar(1L, "ana", 10, 5))
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessageContaining("fora do tabuleiro");
+}
+
+        @Test
         @DisplayName("deve rejeitar se jogo não está em andamento")
         void rejeitarJogoNaoEmAndamento() {
             Jogo jogoFinalizado = Jogo.builder().id(1L).jogador1(jogador1).jogador2(jogador2)
