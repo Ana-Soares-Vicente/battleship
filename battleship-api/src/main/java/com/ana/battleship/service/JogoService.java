@@ -226,6 +226,9 @@ public class JogoService {
         Jogo jogo = buscarJogo(jogoId);
         validarJogadorNoJogo(jogo, atirador);
 
+if (linha < 0 || linha >= 10 || coluna < 0 || coluna >= 10) {
+    throw new IllegalArgumentException("Coordenada fora do tabuleiro");
+}
         if (!jogo.getStatus().equals("JOGANDO"))
             throw new IllegalStateException("Jogo não está em andamento");
         if (!jogo.getTurnoAtual().getId().equals(atirador.getId()))
